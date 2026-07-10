@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberGuard Threat Intelligence Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">CG</div>
+        <div>
+          <h1>CyberGuard</h1>
+          <p>Threat Intelligence</p>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#overview" class="active">Overview</a>
+        <a href="#attacks">Attack Trends</a>
+        <a href="#industries">Industries</a>
+        <a href="#alerts">Recent Alerts</a>
+      </nav>
+
+      <div class="system-card">
+        <span class="status-dot"></span>
+        <div>
+          <strong>System Online</strong>
+          <small>Last scan: just now</small>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">SECURITY OPERATIONS CENTRE</p>
+          <h2>Cyber Threat Intelligence Dashboard</h2>
+          <p class="subtitle">Monitoring simulated network activity, attack patterns, and security risks.</p>
+        </div>
+        <div class="header-actions">
+          <span id="currentDate"></span>
+          <button id="refreshBtn">Refresh Data</button>
+        </div>
+      </header>
+
+      <section id="overview" class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-label">Threats Detected</span>
+          <strong id="threatCount">1,487</strong>
+          <small>+8.4% from yesterday</small>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Critical Alerts</span>
+          <strong id="criticalCount">18</strong>
+          <small>Requires immediate review</small>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Countries Affected</span>
+          <strong id="countryCount">42</strong>
+          <small>Across simulated regions</small>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Protected Devices</span>
+          <strong id="deviceCount">53,912</strong>
+          <small>99.3% currently secure</small>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article id="attacks" class="panel large-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">7-DAY ANALYSIS</p>
+              <h3>Cyber Attacks Detected</h3>
+            </div>
+            <span class="badge">Live Simulation</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="attackTrendChart"></canvas>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">RISK STATUS</p>
+              <h3>Current Threat Level</h3>
+            </div>
+          </div>
+          <div class="threat-meter">
+            <div class="meter-ring">
+              <span>HIGH</span>
+            </div>
+            <p>Elevated malicious activity has been detected across multiple simulated endpoints.</p>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">THREAT MIX</p>
+              <h3>Attack Types</h3>
+            </div>
+          </div>
+          <div class="chart-wrap small">
+            <canvas id="attackTypeChart"></canvas>
+          </div>
+        </article>
+
+        <article id="industries" class="panel large-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">SECTOR ANALYSIS</p>
+              <h3>Top Targeted Industries</h3>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="industryChart"></canvas>
+          </div>
+        </article>
+      </section>
+
+      <section id="alerts" class="panel alerts-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">INCIDENT FEED</p>
+            <h3>Recent Security Alerts</h3>
+          </div>
+          <span class="badge">Updated automatically</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Threat</th>
+                <th>Source</th>
+                <th>Target</th>
+                <th>Severity</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="alertTableBody">
+              <tr>
+                <td>09:22</td>
+                <td>Ransomware attempt</td>
+                <td>External network</td>
+                <td>Finance server</td>
+                <td><span class="severity critical">Critical</span></td>
+                <td>Blocked</td>
+              </tr>
+              <tr>
+                <td>09:40</td>
+                <td>Phishing campaign</td>
+                <td>Email gateway</td>
+                <td>Staff accounts</td>
+                <td><span class="severity medium">Medium</span></td>
+                <td>Investigating</td>
+              </tr>
+              <tr>
+                <td>10:03</td>
+                <td>Malware signature</td>
+                <td>Endpoint device</td>
+                <td>Research laptop</td>
+                <td><span class="severity high">High</span></td>
+                <td>Quarantined</td>
+              </tr>
+              <tr>
+                <td>10:11</td>
+                <td>DDoS activity</td>
+                <td>Botnet traffic</td>
+                <td>Public website</td>
+                <td><span class="severity critical">Critical</span></td>
+                <td>Mitigated</td>
+              </tr>
+              <tr>
+                <td>10:28</td>
+                <td>Suspicious login</td>
+                <td>Unknown location</td>
+                <td>Admin portal</td>
+                <td><span class="severity low">Low</span></td>
+                <td>Verified</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer>
+        <p>Academic prototype using simulated data for educational demonstration.</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
